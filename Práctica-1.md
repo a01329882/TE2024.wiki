@@ -1,5 +1,4 @@
 # Práctica 1
-webos
 
   	;*******Header Files***********
   	    list	    p=18f4550        ; list directive to define processor
