@@ -11,12 +11,14 @@ Para lograr la práctica se debieron de considerar los siguientes pasos:
 
 ### Paso 1: Dividir Puerto B
 Para ello, el primer paso de todo el programa, es definir nuestros puertos de E/S
-  		SETF	TRISB	    ;THE WHOLE PORT B IS AN INPUT
-  		CLRF	TRISD	    ;THE WHOLE PORT D IS AN OUTPUT
+
+  	SETF	TRISB	    ;THE WHOLE PORT B IS AN INPUT
+  	CLRF	TRISD	    ;THE WHOLE PORT D IS AN OUTPUT
 Después, para la división se crearon dos máscaras.
 * Máscara de MSB's ("11110000")
 * Máscara de LSB's ("00001111")
 Con ellas podemos extraer ambos números independientes de 4 bits. Para poder utilizar los bits más significativo es necesaria la función SWAPF, la cual envía esos 4 MSB's hacía los 4 LSB's y los guarda en el acumulador.
+
   		MOVF	PORTB, W	
   		ANDLW	MASK2  ;00001111		
   		MOVWF	DATA_A
