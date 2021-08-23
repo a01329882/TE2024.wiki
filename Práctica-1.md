@@ -1,6 +1,6 @@
 # Práctica 1
 
-El objetivo de esta práctica es decodificar un número de 8 bits que será mostrado de manera gráfica en un display de 7 segmentos, por medio de un microcontrolador PIC 18f4550, en lenguaje ensamblador. 
+El objetivo de esta práctica es decodificar un número de 8 bits que será mostrado de manera gráfica en un display de 7 segmentos, por medio de un microcontrolador PIC 18f45k50, en lenguaje ensamblador. 
 
 ## Explicación del Código.
 
