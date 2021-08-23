@@ -311,3 +311,5 @@ Para realizar un switch, se toma el valor del resultado y se decrementa en 1. Es
 		
   			END
 
+# Video
+Link: [Video de Youtube](https://www.youtube.com/embed/fEcTEmr6Qyo)
