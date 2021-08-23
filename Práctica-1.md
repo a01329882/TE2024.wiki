@@ -1,5 +1,68 @@
 # Práctica 1
 
+El objetivo de esta práctica es decodificar un número de 8 bits que será mostrado de manera gráfica en un display de 7 segmentos, por medio de un microcontrolador PIC 18f4550, en lenguaje ensamblador. 
+
+## Explicación del Código.
+
+Para lograr la práctica se debieron de considerar los siguientes pasos:
+1. Dividir el puerto B en 2 para realizar la suma de ambos registros de 4 bits (0-31).
+2. Sumar ambos registros
+3. Decodificarlo para el display de 7seg.
+
+### Paso 1: Dividir Puerto B
+Para ello, el primer paso de todo el programa, es definir nuestros puertos de E/S
+  		SETF	TRISB	    ;THE WHOLE PORT B IS AN INPUT
+  		CLRF	TRISD	    ;THE WHOLE PORT D IS AN OUTPUT
+Después, para la división se crearon dos máscaras.
+* Máscara de MSB's ("11110000")
+* Máscara de LSB's ("00001111")
+Con ellas podemos extraer ambos números independientes de 4 bits. Para poder utilizar los bits más significativo es necesaria la función SWAPF, la cual envía esos 4 MSB's hacía los 4 LSB's y los guarda en el acumulador.
+  		MOVF	PORTB, W	
+  		ANDLW	MASK2  ;00001111		
+  		MOVWF	DATA_A
+		
+  		MOVF	PORTB, W	
+  		ANDLW	MASK   ;11110000
+  		MOVWF	DATA_B
+  		SWAPF	DATA_B, W
+		
+  		ADDWF	DATA_A, W
+  		MOVWF	RESULT
+### Paso 2: Sumar ambos registros
+Siendo esto la principal operación a realizar, esta nada más se logra por medio de la suma del acumulador, siendo los MSB's, con los 4 LSB's que fueron guardados la variable DATA_A. Este resultado de la suma es almacenado en la variable RESULT la cual será utilizada en el proceso de decodificación.
+  		ADDWF	DATA_A, W
+  		MOVWF	RESULT
+### Paso 3: Decodificación.
+Ese consiste en un switch el cual recibe el resultado de la operación y los convierte en código para el display de 7 segmentos.
+![Display de 7 segmentos](https://controlautomaticoeducacion.com/wp-content/uploads/catodo.png)
+Para realizar un switch, se toma el valor del resultado y se decrementa en 1. Este se va recorriendo por todos los números. Hsta que esta resta de igual a 0, se procederá a brincar al número esperado.
+
+## Funciones
+
+* MOVLW
+> Mueve una constante al acumulador.
+* MOVWF
+> Mueve el contenido del acumulador a un registro.
+* SETF
+> Cambia todos los bits de un registro a "1". En este caso, se utiliza para definir un registro como entrada.
+* CLRF
+> Cambia todos los bits de un registro a "0". En este caso, se utiliza para definir un registro como salida.
+* DECF
+> Decrementa el contenido de un registro -1
+* BZ
+> En caso de que el contenido en el acumulador sea 0, se procederá a brincar a la dirección señalada.
+* CALL
+> Esta línea hace un brinco o llamado a otra dirección para posteriormente regresar por medio de la instrucción RETURN.
+* GOTO
+> Hace un brinco a la dirección señalada.
+* ADDWF
+> Suma el contenido del acumulador con el contenido del registro para guardarlo en cualquiera de los dos.
+* SWAPF
+> Hace un inversión en los bits del registro haciendo los 4 LSB's los MSB's y viceversa. 
+* ANDLW
+> Realiza la operación AND entre una constante y el contenido del acumulador.
+
+## Código
   	;*******Header Files***********
   	    list	    p=18f4550        ; list directive to define processor
   	    #include    "p18f4550.inc"
@@ -80,7 +143,6 @@
   	REGISTER EQU	0X003
   	CONSTANT    MASK    =b'11110000'
   	CONSTANT    MASK2   =b'00001111'
-  	CONSTANT    MASK3   =b'00011111'
     
   	;*****Main code**********
   				ORG     0x000             	;reset vector
@@ -248,3 +310,4 @@
   			GOTO	LOOP
 		
   			END
+
